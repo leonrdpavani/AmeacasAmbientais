@@ -60,6 +60,32 @@
         android:hint="@string/hint_descricao"
         android:inputType="textMultiLine|textCapSentences" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnTirarFoto"
+            style="@android:style/Widget.Material.Button.Colored"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="@string/tirar_foto" />
+
+        <ImageView
+            android:id="@+id/imgFoto"
+            android:layout_width="96dp"
+            android:layout_height="72dp"
+            android:layout_marginStart="12dp"
+            android:background="#DDE3DD"
+            android:contentDescription="@string/foto"
+            android:scaleType="centerCrop" />
+
+    </LinearLayout>
+
     <Button
         android:id="@+id/btnAdicionar"
         style="@android:style/Widget.Material.Button.Colored"

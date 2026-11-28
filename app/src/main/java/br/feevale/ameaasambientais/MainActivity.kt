@@ -9,47 +9,52 @@ import android.widget.ListView
 import android.widget.Toast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.database.ValueEventListener
 
 class MainActivity : Activity() {
-    private lateinit var banco: BancoDados
     private lateinit var lvAmeacas: ListView
+    private lateinit var listener: ValueEventListener
+    private var ameacas: List<Ameaca> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         ajustarBarraNavegacao(findViewById(R.id.raiz))
 
-        banco = BancoDados(this)
         lvAmeacas = findViewById(R.id.lvAmeacas)
 
         findViewById<Button>(R.id.btnNovaAmeaca).setOnClickListener {
             startActivity(Intent(this, AdicionarActivity::class.java))
         }
 
-        // Clique curto: abre a ameaça selecionada para edição
-        lvAmeacas.setOnItemClickListener { _, _, _, id ->
+        // Clique curto: abre a ameaça selecionada para edição (só os dados textuais)
+        lvAmeacas.setOnItemClickListener { _, _, posicao, _ ->
+            val ameaca = ameacas[posicao]
             val intent = Intent(this, EditarActivity::class.java)
-            intent.putExtra("id", id)
+            intent.putExtra("id", ameaca.id)
+            intent.putExtra("endereco", ameaca.endereco)
+            intent.putExtra("data", ameaca.data)
+            intent.putExtra("descricao", ameaca.descricao)
             startActivity(intent)
         }
 
         // Clique longo: exclui a ameaça selecionada e continua na tela inicial
-        lvAmeacas.setOnItemLongClickListener { _, _, _, id ->
-            banco.excluir(id)
+        lvAmeacas.setOnItemLongClickListener { _, _, posicao, _ ->
+            BancoFirebase.excluir(ameacas[posicao].id)
             Toast.makeText(this, "Ameaça excluída", Toast.LENGTH_SHORT).show()
-            carregarLista()
             true
+        }
+
+        // A lista é atualizada automaticamente sempre que algo muda no Firebase
+        listener = BancoFirebase.observar { lista ->
+            ameacas = lista
+            lvAmeacas.adapter = AmeacaAdapter(this, lista)
         }
     }
 
-    // Recarrega a lista sempre que a tela volta a aparecer (após adicionar ou editar)
-    override fun onResume() {
-        super.onResume()
-        carregarLista()
-    }
-
-    private fun carregarLista() {
-        lvAmeacas.adapter = AmeacaAdapter(this, banco.listar())
+    override fun onDestroy() {
+        super.onDestroy()
+        BancoFirebase.pararDeObservar(listener)
     }
 }
 

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AmeaçasAmbientais"
+rootProject.name = "AmeacasFirebase"
 include(":app")
  

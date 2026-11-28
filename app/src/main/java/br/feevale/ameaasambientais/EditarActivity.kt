@@ -19,20 +19,18 @@ class EditarActivity : Activity() {
         ajustarBarraNavegacao(findViewById(R.id.raiz))
         actionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val banco = BancoDados(this)
-        val ameaca = banco.buscar(intent.getLongExtra("id", -1))
-        if (ameaca == null) {
-            finish()
-            return
-        }
+        // Os dados da ameaça chegam da tela inicial
+        val id = intent.getStringExtra("id") ?: run { finish(); return }
 
         val edtEndereco = findViewById<EditText>(R.id.edtEndereco)
         val edtData = findViewById<EditText>(R.id.edtData)
         val edtDescricao = findViewById<EditText>(R.id.edtDescricao)
 
-        edtEndereco.setText(ameaca.endereco)
-        edtData.setText(ameaca.data)
-        edtDescricao.setText(ameaca.descricao)
+        if (savedInstanceState == null) {
+            edtEndereco.setText(intent.getStringExtra("endereco"))
+            edtData.setText(intent.getStringExtra("data"))
+            edtDescricao.setText(intent.getStringExtra("descricao"))
+        }
 
         findViewById<Button>(R.id.btnAtualizar).setOnClickListener {
             val endereco = edtEndereco.text.toString().trim()
@@ -44,7 +42,7 @@ class EditarActivity : Activity() {
                 return@setOnClickListener
             }
 
-            banco.atualizar(ameaca.copy(endereco = endereco, data = data, descricao = descricao))
+            BancoFirebase.atualizar(Ameaca(id = id, endereco = endereco, data = data, descricao = descricao))
             Toast.makeText(this, "Ameaça atualizada", Toast.LENGTH_SHORT).show()
             finish()
         }

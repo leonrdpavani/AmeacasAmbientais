@@ -1,12 +1,21 @@
 package br.feevale.ameaasambientais
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.provider.MediaStore
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.Toast
 
 class AdicionarActivity : Activity() {
+    private val codigoCamera = 1
+    private lateinit var imgFoto: ImageView
+    private var foto: Bitmap? = null
+
     // Seta de voltar da barra do topo: volta para a tela inicial sem salvar
     override fun onNavigateUp(): Boolean {
         finish()
@@ -22,6 +31,20 @@ class AdicionarActivity : Activity() {
         val edtEndereco = findViewById<EditText>(R.id.edtEndereco)
         val edtData = findViewById<EditText>(R.id.edtData)
         val edtDescricao = findViewById<EditText>(R.id.edtDescricao)
+        imgFoto = findViewById(R.id.imgFoto)
+
+        // Mantém a foto se a tela for recriada (ex.: ao girar o aparelho)
+        @Suppress("DEPRECATION")
+        foto = savedInstanceState?.getParcelable("foto")
+        imgFoto.setImageBitmap(foto)
+
+        findViewById<Button>(R.id.btnTirarFoto).setOnClickListener {
+            try {
+                startActivityForResult(Intent(MediaStore.ACTION_IMAGE_CAPTURE), codigoCamera)
+            } catch (e: ActivityNotFoundException) {
+                Toast.makeText(this, "Nenhum app de câmera encontrado", Toast.LENGTH_SHORT).show()
+            }
+        }
 
         findViewById<Button>(R.id.btnAdicionar).setOnClickListener {
             val endereco = edtEndereco.text.toString().trim()
@@ -33,9 +56,26 @@ class AdicionarActivity : Activity() {
                 return@setOnClickListener
             }
 
-            BancoDados(this).inserir(Ameaca(endereco = endereco, data = data, descricao = descricao))
+            val imagem = foto?.let { BancoFirebase.imagemParaTexto(it) } ?: ""
+            BancoFirebase.inserir(Ameaca(endereco = endereco, data = data, descricao = descricao, imagem = imagem))
             Toast.makeText(this, "Ameaça adicionada", Toast.LENGTH_SHORT).show()
             finish()
         }
+    }
+
+    // A câmera devolve uma miniatura da foto, que é exibida no ImageView
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == codigoCamera && resultCode == RESULT_OK) {
+            @Suppress("DEPRECATION")
+            foto = data?.extras?.get("data") as? Bitmap
+            imgFoto.setImageBitmap(foto)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        foto?.let { outState.putParcelable("foto", it) }
     }
 }

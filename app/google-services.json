@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "824715293094",
+    "firebase_url": "https://ameacasambientais-leo-default-rtdb.firebaseio.com",
+    "project_id": "ameacasambientais-leo",
+    "storage_bucket": "ameacasambientais-leo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:824715293094:android:79eb852bab4bc991f55f67",
+        "android_client_info": {
+          "package_name": "br.feevale.ameacasfirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgNFSp-BbgvMWOASvaj-4jb3tfCkAQuDc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
