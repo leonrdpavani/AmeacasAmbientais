@@ -32,11 +32,11 @@ class AdicionarActivity : Activity() {
         val edtData = findViewById<EditText>(R.id.edtData)
         val edtDescricao = findViewById<EditText>(R.id.edtDescricao)
         imgFoto = findViewById(R.id.imgFoto)
+        imgFoto.clipToOutline = true   // recorta a foto com os cantos arredondados do fundo
 
         // Mantém a foto se a tela for recriada (ex.: ao girar o aparelho)
         @Suppress("DEPRECATION")
-        foto = savedInstanceState?.getParcelable("foto")
-        imgFoto.setImageBitmap(foto)
+        savedInstanceState?.getParcelable<Bitmap>("foto")?.let { mostrarFoto(it) }
 
         findViewById<Button>(R.id.btnTirarFoto).setOnClickListener {
             try {
@@ -69,9 +69,15 @@ class AdicionarActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == codigoCamera && resultCode == RESULT_OK) {
             @Suppress("DEPRECATION")
-            foto = data?.extras?.get("data") as? Bitmap
-            imgFoto.setImageBitmap(foto)
+            (data?.extras?.get("data") as? Bitmap)?.let { mostrarFoto(it) }
         }
+    }
+
+    // Troca o ícone da câmera pela foto tirada
+    private fun mostrarFoto(bitmap: Bitmap) {
+        foto = bitmap
+        imgFoto.scaleType = ImageView.ScaleType.CENTER_CROP
+        imgFoto.setImageBitmap(bitmap)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

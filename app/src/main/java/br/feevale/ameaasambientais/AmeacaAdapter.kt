@@ -24,6 +24,7 @@ class AmeacaAdapter(private val context: Context, private val ameacas: List<Amea
         view.findViewById<TextView>(R.id.txtData).text = ameaca.data
 
         val imgFoto = view.findViewById<ImageView>(R.id.imgFoto)
+        imgFoto.clipToOutline = true   // recorta a foto com os cantos arredondados do fundo
         val foto = BancoFirebase.textoParaImagem(ameaca.imagem)
         imgFoto.setImageBitmap(foto)
         imgFoto.visibility = if (foto == null) View.GONE else View.VISIBLE

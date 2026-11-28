@@ -22,6 +22,7 @@ class MainActivity : Activity() {
         ajustarBarraNavegacao(findViewById(R.id.raiz))
 
         lvAmeacas = findViewById(R.id.lvAmeacas)
+        lvAmeacas.emptyView = findViewById(R.id.txtVazio)
 
         findViewById<Button>(R.id.btnNovaAmeaca).setOnClickListener {
             startActivity(Intent(this, AdicionarActivity::class.java))

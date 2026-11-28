@@ -13,49 +13,34 @@
     android:padding="16dp">
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/endereco"
-        android:textColor="@color/verde_escuro"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        style="@style/Rotulo"
+        android:text="@string/endereco" />
 
     <EditText
         android:id="@+id/edtEndereco"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        style="@style/Campo"
         android:hint="@string/hint_endereco"
         android:inputType="textPostalAddress" />
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/data"
-        android:textColor="@color/verde_escuro"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        style="@style/Rotulo"
+        android:text="@string/data" />
 
     <EditText
         android:id="@+id/edtData"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        style="@style/Campo"
         android:hint="@string/hint_data"
         android:inputType="date" />
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/descricao"
-        android:textColor="@color/verde_escuro"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        style="@style/Rotulo"
+        android:text="@string/descricao" />
 
     <EditText
         android:id="@+id/edtDescricao"
-        android:layout_width="match_parent"
-        android:layout_height="140dp"
+        style="@style/Campo"
+        android:layout_height="130dp"
+        android:layout_marginBottom="0dp"
         android:gravity="top|start"
         android:hint="@string/hint_descricao"
         android:inputType="textMultiLine|textCapSentences" />
@@ -69,9 +54,8 @@
 
         <Button
             android:id="@+id/btnTirarFoto"
-            style="@android:style/Widget.Material.Button.Colored"
+            style="@style/Botao.Secundario"
             android:layout_width="0dp"
-            android:layout_height="56dp"
             android:layout_weight="1"
             android:text="@string/tirar_foto" />
 
@@ -80,18 +64,18 @@
             android:layout_width="96dp"
             android:layout_height="72dp"
             android:layout_marginStart="12dp"
-            android:background="#DDE3DD"
+            android:background="@drawable/fundo_foto"
             android:contentDescription="@string/foto"
-            android:scaleType="centerCrop" />
+            android:scaleType="center"
+            android:src="@android:drawable/ic_menu_camera" />
 
     </LinearLayout>
 
     <Button
         android:id="@+id/btnAdicionar"
-        style="@android:style/Widget.Material.Button.Colored"
+        style="@style/Botao"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="20dp"
         android:text="@string/adicionar" />
 
 </LinearLayout>

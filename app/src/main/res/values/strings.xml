@@ -7,7 +7,10 @@
     <string name="descricao">Descrição</string>
     <string name="adicionar">Adicionar</string>
     <string name="atualizar">Atualizar</string>
-    <string name="tirar_foto">Tirar Foto</string>
+    <string name="tirar_foto">📷  Tirar foto</string>
+    <string name="nova_ameaca_botao">+  Nova Ameaça</string>
+    <string name="dica_lista">Toque para editar • segure para excluir</string>
+    <string name="lista_vazia">Nenhuma ameaça cadastrada ainda.\nToque em \"Nova Ameaça\" para começar.</string>
     <string name="foto">Foto da ameaça</string>
     <string name="hint_endereco">Ex.: Rua Professor Otaviano Barata, 291</string>
     <string name="hint_data">dd/mm/aaaa</string>

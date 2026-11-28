@@ -9,26 +9,50 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
         android:text="@string/ameacas_cadastradas"
         android:textColor="@color/verde_escuro"
-        android:textSize="20sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
-    <ListView
-        android:id="@+id/lvAmeacas"
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/dica_lista"
+        android:textColor="@color/texto_secundario"
+        android:textSize="13sp" />
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="#DDE3DD"
-        android:dividerHeight="1dp" />
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/lvAmeacas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="10dp"
+            android:listSelector="@android:color/transparent"
+            android:scrollbarStyle="outsideOverlay" />
+
+        <TextView
+            android:id="@+id/txtVazio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/lista_vazia"
+            android:textColor="@color/texto_secundario"
+            android:textSize="15sp" />
+
+    </FrameLayout>
 
     <Button
         android:id="@+id/btnNovaAmeaca"
-        style="@android:style/Widget.Material.Button.Colored"
+        style="@style/Botao"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="8dp"
-        android:text="@string/nova_ameaca" />
+        android:layout_marginTop="12dp"
+        android:text="@string/nova_ameaca_botao" />
 
 </LinearLayout>
